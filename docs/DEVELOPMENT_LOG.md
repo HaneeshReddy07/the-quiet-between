@@ -15,21 +15,21 @@ Use this file as a factual record of project decisions, completed work, bugs, fi
 
 ## 2026-12-18 — Setup and first player prototype
 
-### Work recorded from the development session
+### Work completed
 
 - Created the Godot 4.8 project in the local GitHub workspace.
 - Created top-level folders: `assets/`, `audio/`, `docs/`, `resources/`, `scenes/`, `scripts/`, and `ui/`.
 - Created `res://main.tscn` with a `Node2D` root named `Main`.
 - Created `res://scripts/main.gd` and attached it to Main.
 - Main script prints `MURMURWAKE is running!`.
-- Created `res://scenes/player.tscn` with `CharacterBody2D` root named `Player`.
-- Added `AnimatedSprite2D` and `CollisionShape2D` children.
+- Created `res://scenes/player.tscn` with a `CharacterBody2D` root named `Player`.
+- Added `AnimatedSprite2D` and `CollisionShape2D` children to Player.
 - Configured the collision shape as `CircleShape2D`, radius 10.
-- Created `res://scripts/player.gd` with four-direction input-based movement code and attached it to the Player root.
-- Instanced Player as a child of Main.
-- Resolved a script-attachment mistake: the CharacterBody2D script was initially attached to CollisionShape2D; it was moved to Player.
-- Resolved a parser issue on the `_physics_process` function declaration.
-- Godot Output later showed `MURMURWAKE is running!` and the displayed run had 0 errors and 0 warnings.
+- Created `res://scripts/player.gd` and attached it to the Player root.
+- Instanced the Player scene as a child of Main.
+- Configured the four Input Map actions: `move_up`, `move_down`, `move_left`, and `move_right`. WASD and corresponding arrow-key directions were checked in the Input Map.
+- Created a `SpriteFrames` resource for AnimatedSprite2D, added the project `icon.svg` as one frame, and renamed the animation from `default` to `idle`.
+- Ran the Main scene and visually confirmed that the player is visible and responds to movement input.
 
 ### Current code: main.gd
 
@@ -59,17 +59,73 @@ func _physics_process(_delta: float) -> void:
     move_and_slide()
 ```
 
-### Pending verification
+### Problems encountered and fixes
 
-- [ ] Confirm Input Map actions: `move_left`, `move_right`, `move_up`, `move_down`.
-- [ ] Test actual player movement in the running main scene.
-- [ ] Give the player a visible sprite and animation frames.
+- The Godot Tools extension initially had an invalid editor executable path. The correct Godot 4.8 executable was selected and the Godot editor was launched.
+- VS Code initially could not connect to the GDScript language server. Keeping the Godot project open allowed the language server to start and VS Code later showed a connected status.
+- The movement script was initially attached to `CollisionShape2D`, which caused a native-type mismatch. It was moved to the `Player` CharacterBody2D root.
+- A parse error on the `_physics_process` declaration was corrected. The declaration is now `func _physics_process(_delta: float) -> void:`.
+- A temporary `Sprite2D` was added to the Player instance in Main by mistake and then removed. The intended visual node is the `AnimatedSprite2D` inside `player.tscn`.
+
+### Current prototype structure
+
+```text
+res://
+  assets/
+  audio/
+  docs/
+  resources/
+  scenes/
+    player.tscn
+  scripts/
+    main.gd
+    player.gd
+  ui/
+  main.tscn
+  project.godot
+```
+
+Player scene:
+
+```text
+Player (CharacterBody2D) [player.gd]
+├── AnimatedSprite2D [SpriteFrames: idle, one temporary icon.svg frame]
+└── CollisionShape2D [CircleShape2D, radius 10]
+```
+
+Main scene:
+
+```text
+Main (Node2D) [main.gd]
+└── Player [instance of res://scenes/player.tscn]
+```
+
+### Verification status
+
+- [x] Main scene runs and prints `MURMURWAKE is running!`.
+- [x] Player scene is instanced under Main.
+- [x] Four movement actions are configured in Input Map.
+- [x] Player is visible using a temporary one-frame icon placeholder.
+- [x] Player movement was visually tested and confirmed by the developer.
+- [ ] Replace the temporary icon with original MURMURWAKE pixel art.
+- [ ] Create directional idle and walking animations.
 - [ ] Add an active Camera2D.
-- [ ] Create a small collision test area.
+- [ ] Build a test floor/wall layout and verify collisions against the environment.
+- [ ] Test diagonal movement and any desired movement tuning.
 
-### Notes
+### Git milestone
 
-The game view was still grey in the screenshot and no visible sprite had been configured. The main startup message proves the Main script ran; it does not prove player movement yet.
+- Game foundation and player prototype commit: `feat: add initial MURMURWAKE project and player prototype`.
+- Player movement and initial sprite commit: `feat: add player movement and initial sprite`.
+- Local and remote history was synchronized after the player movement commit.
+
+### Next steps
+
+1. Replace the Godot icon placeholder with original Arin pixel art.
+2. Add idle and four-direction walking animation frames.
+3. Add Camera2D and test camera follow.
+4. Create a small collision test area.
+5. Begin the first abandoned-city environment prototype.
 
 ## Future entry template
 
