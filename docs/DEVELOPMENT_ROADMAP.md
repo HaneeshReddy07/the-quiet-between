@@ -39,7 +39,8 @@ The first release should be a focused vertical slice. It should prove the core l
 ```text
 Foundation
   -> Player movement and collisions
-  -> Input Map and visible player
+  -> Original player art and animations
+  -> Camera and test environment
   -> Sound sample data and capture
   -> Sound inventory and combination
   -> Sound emission and propagation
@@ -55,26 +56,26 @@ Do not start a later system until its prerequisite has a small working test.
 
 ## Current checkpoint (2026-12-18)
 
-Based on the development session:
-
-- Godot 4.8 project created.
-- VS Code workspace opened on the cloned repository.
+- Godot 4.8 project created and opened from the GitHub workspace.
+- VS Code workspace and Godot Tools integration connected.
 - Top-level folders created: `assets/`, `audio/`, `docs/`, `resources/`, `scenes/`, `scripts/`, and `ui/`.
-- Main scene created at `res://main.tscn`.
-- Main script created at `res://scripts/main.gd`; it prints `MURMURWAKE is running!`.
-- Player scene created at `res://scenes/player.tscn`, with a `CharacterBody2D` root, `AnimatedSprite2D`, and `CollisionShape2D`.
-- Player collision currently uses a `CircleShape2D` with radius 10.
-- Player movement script created at `res://scripts/player.gd`; movement code has been written and attached to the Player root.
-- Player scene has been instanced under Main.
-- Godot Output showed the main startup message and no errors in the shown run.
+- Main scene created at `res://main.tscn`; `res://scripts/main.gd` prints `MURMURWAKE is running!`.
+- Player scene created at `res://scenes/player.tscn` with a `CharacterBody2D` root, `AnimatedSprite2D`, and `CollisionShape2D`.
+- Player collision uses a `CircleShape2D` with radius 10.
+- Player movement script created at `res://scripts/player.gd` and attached to the Player root.
+- Four movement actions (WASD plus matching arrow keys) are configured in the Input Map.
+- Player is instanced under Main.
+- A one-frame `idle` SpriteFrames animation uses `icon.svg` as a temporary visible placeholder.
+- The developer confirmed the character is visible and moves in the running game.
+- Initial game files and the player movement/placeholder milestone have been committed and synchronized with GitHub.
 
-### Still to verify
+### Remaining in the Player phase
 
-- Confirm the Input Map actions `move_left`, `move_right`, `move_up`, and `move_down` are mapped to keys.
-- Confirm the player moves when the main scene runs.
-- Add a visible player sprite/animation.
+- Replace the temporary icon with original Arin pixel art.
+- Create idle and four-direction walking animations.
 - Add and activate a Camera2D.
-- Add test walls/floor and verify collision behaviour.
+- Create test walls/floors and verify collision behaviour against the environment.
+- Test diagonal movement and tune speed/feel.
 
 **Progress is not measured as a percentage here.** Mark a task complete only after testing it in the running game.
 
