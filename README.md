@@ -6,7 +6,7 @@ A 2D survival story RPG prototype built with Godot 4.8 and GDScript.
 
 ## Current status
 
-Early prototype / foundation stage. The main scene runs and prints `MURMURWAKE is running!`. Player movement code and the Player scene exist; keyboard input, visible animation, and movement behaviour still need to be verified in-game.
+Early playable foundation prototype. The Main scene runs and prints `MURMURWAKE is running!`. A Player scene is instanced in Main, the four movement input actions are configured, and the developer has confirmed that the visible temporary placeholder player moves. The current placeholder is the Godot project icon in a one-frame `idle` SpriteFrames animation; original character art and directional animations are still planned.
 
 ## Built with
 
