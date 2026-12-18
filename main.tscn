@@ -3,7 +3,16 @@
 [ext_resource type="Script" uid="uid://cn6fsl87v07pc" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="2_0xm2m"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(200, 40)
+
 [node name="Main" type="Node2D" unique_id=1488494754]
 script = ExtResource("1_ig7tw")
 
 [node name="Player" parent="." unique_id=1421800613 instance=ExtResource("2_0xm2m")]
+
+[node name="TestWall" type="StaticBody2D" parent="." unique_id=442857634]
+position = Vector2(0, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall" unique_id=912415967]
+shape = SubResource("RectangleShape2D_0xm2m")
