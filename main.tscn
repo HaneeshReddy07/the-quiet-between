@@ -40,3 +40,5 @@ sound_sample = ExtResource("5_lquwl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WindPickup" unique_id=2062706314]
 shape = SubResource("CircleShape2D_ohpxv")
+
+[node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1519532049]

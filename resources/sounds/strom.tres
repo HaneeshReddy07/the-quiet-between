@@ -1,11 +1,21 @@
 [gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://di2106aw1ve76"]
 
 [ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_l1nct"]
+[ext_resource type="AudioStream" uid="uid://isefk8gg3lwg" path="res://audio/samples/wind.wav" id="1_o6gi2"]
+[ext_resource type="AudioStream" uid="uid://beor81v0oun6w" path="res://audio/samples/rain.wav" id="2_cxxsd"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_c0po7"]
+stream_count = 2
+stream_0/stream = ExtResource("1_o6gi2")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_cxxsd")
+stream_1/volume = 0.0
 
 [resource]
 script = ExtResource("1_l1nct")
 sample_id = &"storm"
 display_name = "Storm"
 description = "A powerful combination of rain and wind."
+audio_stream = SubResource("AudioStreamSynchronized_c0po7")
 disturbance = 0.6
 tags = Array[StringName]([&"weather", &"wind", &"water"])

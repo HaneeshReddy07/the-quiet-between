@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://dum0vl4x5gp71"]
 
+[ext_resource type="AudioStream" uid="uid://isefk8gg3lwg" path="res://audio/samples/wind.wav" id="1_6lb5m"]
 [ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_qb21a"]
 
 [resource]
@@ -8,5 +9,6 @@ sample_id = &"wind"
 display_name = "Wind"
 description = "Cold wind passing through the abandoned city.
 "
+audio_stream = ExtResource("1_6lb5m")
 disturbance = 0.25
 tags = Array[StringName]([&"wind", &"air", &"ambient"])

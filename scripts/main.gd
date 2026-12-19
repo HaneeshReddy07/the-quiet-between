@@ -5,6 +5,7 @@ extends Node2D
 
 func _ready() -> void:
     print("MURMURWAKE is running!")
+    SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,5 +27,17 @@ func _unhandled_input(event: InputEvent) -> void:
         else:
             print("No Storm sound available in inventory.")
 
+func _on_sound_emitted(sample: SoundSample) -> void:
+    if sample == null:
+        return
 
-            
+    if sample.audio_stream == null:
+        print("No audio file assigned for: ", sample.display_name)
+        return
+
+
+    $SoundPlayer.stream = sample.audio_stream
+    $SoundPlayer.global_position = $Player.global_position
+    $SoundPlayer.play()
+
+    
