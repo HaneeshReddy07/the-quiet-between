@@ -27,6 +27,18 @@ func _unhandled_input(event: InputEvent) -> void:
         else:
             print("No Storm sound available in inventory.")
 
+    elif event.is_action_pressed("emit_wind"):
+        if SoundInventoryManager.emit_sound(&"wind"):
+            print("Emitting sound: Wind")
+        else:
+            print("No Wind sound available in inventory.")
+    elif event.is_action_pressed("emit_rain"):
+        if SoundInventoryManager.emit_sound(&"rain"):
+            print("Emitting sound: Rain")
+        else:
+            print("No Rain sound available in inventory.")
+
+
 func _on_sound_emitted(sample: SoundSample) -> void:
     if sample == null:
         return

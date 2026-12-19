@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biq5gwkegdg2f"]
+
+[ext_resource type="Script" uid="uid://c6qx0yhewtuyc" path="res://scripts/puzzles/rain_resonance.gd" id="1_3oxtw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b36r"]
+size = Vector2(80, 80)
+
+[node name="RainMechanism" type="StaticBody2D" unique_id=376500423]
+script = ExtResource("1_3oxtw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071772530]
+shape = SubResource("RectangleShape2D_2b36r")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=872085676]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
