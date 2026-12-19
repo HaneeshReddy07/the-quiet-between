@@ -1,6 +1,11 @@
 [gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://bym71r0v6s2sw"]
 
-[ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_np5br"]
+[ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_ccig3"]
 
 [resource]
-script = ExtResource("1_np5br")
+script = ExtResource("1_ccig3")
+sample_id = &"rain"
+display_name = "Rain"
+description = "Steady rainfall echoing through the abandoned city."
+disturbance = 0.15
+tags = Array[StringName]([&"weather", &"water", &"ambient"])
