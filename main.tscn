@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="4_lquwl"]
 [ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://djedsuhfydj1j" path="res://scenes/puzzles/storm_door.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/wind_mechanism.tscn" id="8_5vw27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 40)
@@ -58,3 +59,5 @@ color = Color(0.23137255, 0.27450982, 0.32941177, 1)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StormDoor" unique_id=1916067414]
 shape = SubResource("RectangleShape2D_272bh")
+
+[node name="WindMechanism" parent="." unique_id=123780588 instance=ExtResource("8_5vw27")]
