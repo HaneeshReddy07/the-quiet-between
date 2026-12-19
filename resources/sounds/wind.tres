@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_qb21a")
 sample_id = &"wind"
-display_name = "wind"
+display_name = "Wind"
 description = "Cold wind passing through the abandoned city.
 "
 disturbance = 0.25

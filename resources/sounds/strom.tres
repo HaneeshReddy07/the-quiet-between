@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://di2106aw1ve76"]
+
+[ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_l1nct"]
+
+[resource]
+script = ExtResource("1_l1nct")
+sample_id = &"storm"
+display_name = "Storm"
+description = "A powerful combination of rain and wind."
+disturbance = 0.6
+tags = Array[StringName]([&"weather", &"wind", &"water"])
