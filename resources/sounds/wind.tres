@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://dum0vl4x5gp71"]
+
+[ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_qb21a"]
+
+[resource]
+script = ExtResource("1_qb21a")
+sample_id = &"wind"
+display_name = "wind"
+description = "Cold wind passing through the abandoned city.
+"
+disturbance = 0.25
+tags = Array[StringName]([&"wind", &"air", &"ambient"])

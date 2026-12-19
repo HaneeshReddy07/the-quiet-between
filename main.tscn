@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="3_1bvp3"]
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="4_lquwl"]
+[ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="5_lquwl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 40)
@@ -28,4 +29,12 @@ script = ExtResource("3_1bvp3")
 sound_sample = ExtResource("4_lquwl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SoundPickup" unique_id=1233313419]
+shape = SubResource("CircleShape2D_ohpxv")
+
+[node name="WindPickup" type="Area2D" parent="." unique_id=51644893]
+position = Vector2(-80, 0)
+script = ExtResource("3_1bvp3")
+sound_sample = ExtResource("5_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindPickup" unique_id=2062706314]
 shape = SubResource("CircleShape2D_ohpxv")
