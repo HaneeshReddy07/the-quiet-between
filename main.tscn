@@ -6,12 +6,15 @@
 [ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="3_1bvp3"]
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="4_lquwl"]
 [ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://djedsuhfydj1j" path="res://scenes/puzzles/storm_door.tscn" id="7_272bh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 40)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ohpxv"]
 radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
 
 [node name="Main" type="Node2D" unique_id=1488494754]
 script = ExtResource("1_ig7tw")
@@ -42,3 +45,16 @@ sound_sample = ExtResource("5_lquwl")
 shape = SubResource("CircleShape2D_ohpxv")
 
 [node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1519532049]
+
+[node name="StormDoor" parent="." unique_id=1370956315 instance=ExtResource("7_272bh")]
+position = Vector2(180, 0)
+
+[node name="DoorVisual" type="ColorRect" parent="StormDoor" unique_id=699587553]
+offset_left = -21.0
+offset_top = -20.0
+offset_right = 19.0
+offset_bottom = 20.0
+color = Color(0.23137255, 0.27450982, 0.32941177, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StormDoor" unique_id=1916067414]
+shape = SubResource("RectangleShape2D_272bh")

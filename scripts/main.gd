@@ -39,5 +39,4 @@ func _on_sound_emitted(sample: SoundSample) -> void:
     $SoundPlayer.stream = sample.audio_stream
     $SoundPlayer.global_position = $Player.global_position
     $SoundPlayer.play()
-
     
