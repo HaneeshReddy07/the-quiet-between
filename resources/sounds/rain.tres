@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="SoundSample" format=3 uid="uid://bym71r0v6s2sw"]
+
+[ext_resource type="Script" uid="uid://1k7dsswudo7n" path="res://scripts/sounds/sound_sample.gd" id="1_np5br"]
+
+[resource]
+script = ExtResource("1_np5br")
