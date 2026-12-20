@@ -6,6 +6,19 @@ extends Node2D
 func _ready() -> void:
     print("MURMURWAKE is running!")
     SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
+    
+    $HUD/HUDRoot/MessageLabel.hide()
+
+    var hint_label: Label = $HUD/HUDRoot/HintLabel
+
+    hint_label.text = "CONTROLS: R = RAIN | F = WIND | E = STORM | C = COMBINE RAIN + WIND"
+    hint_label.show()
+
+    hint_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+    hint_label.offset_left = 10
+    hint_label.offset_top = -60
+    hint_label.offset_right = -10
+    hint_label.offset_bottom = -10
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -43,6 +56,16 @@ func _on_sound_emitted(sample: SoundSample) -> void:
     if sample == null:
         return
 
+    var message := ""
+
+    match sample.sample_id:
+        &"storm":
+            message = "A storm is raging!"
+        &"wind":
+            message = "The wind howls."
+        &"rain":
+            message = "Rain is falling."
+
     if sample.audio_stream == null:
         print("No audio file assigned for: ", sample.display_name)
         return
@@ -51,4 +74,16 @@ func _on_sound_emitted(sample: SoundSample) -> void:
     $SoundPlayer.stream = sample.audio_stream
     $SoundPlayer.global_position = $Player.global_position
     $SoundPlayer.play()
-    
+
+    if message != "":
+        _show_message(message)
+
+func _show_message(message: String) -> void:
+    $HUD/HUDRoot/MessageLabel.text = message
+    $HUD/HUDRoot/MessageLabel.show()
+
+
+    await get_tree().create_timer(3.0).timeout
+
+    if $HUD/HUDRoot/MessageLabel.text == message:
+        $HUD/HUDRoot/MessageLabel.hide()
