@@ -10,8 +10,22 @@ var hearing_threshold: float = 0.10
 const SEARCH_DURATION: float = 4.0
 const SEARCH_RADIUS: float = 60.0
 
+const SUSPICIOUS_DURATION: float = 2.0
+const SUSPICIOUS_THRESHOLD: float = 0.30
+
 const PATROL_DISTANCE: float = 80.0
 const PATROL_SPEED: float = 35.0
+
+enum EnemyState {
+	PATROL,
+	SUSPICIOUS,
+	CHASE,
+	INVESTIGATE,
+	SEARCH,
+	ATTACK
+}
+
+var current_state: EnemyState = EnemyState.PATROL
 
 var is_investigating: bool = false
 var sound_position: Vector2 = Vector2.ZERO
@@ -19,6 +33,8 @@ var sound_position: Vector2 = Vector2.ZERO
 var is_searching: bool = false
 var search_target : Vector2 = Vector2.ZERO
 var search_time_left: float = 0.0
+
+var suspicious_time_left: float = 0.0
 
 var patrol_origin: Vector2 = Vector2.ZERO
 var patrol_target: Vector2 = Vector2.ZERO
@@ -41,10 +57,18 @@ func _on_sound_emitted(sample: SoundSample) -> void:
 		return
 
 	sound_position = player.global_position
-	is_investigating = true
+	
 	is_searching = false
-
-	print("SoundSeeker heard: ",sample.display_name)
+	if sample.disturbance < SUSPICIOUS_THRESHOLD:
+		is_investigating = false
+		current_state = EnemyState.SUSPICIOUS
+		suspicious_time_left = SUSPICIOUS_DURATION
+		velocity = Vector2.ZERO
+		print("SoundSeeker heard somthing faint...")
+	else:
+		is_investigating = true
+		current_state = EnemyState.INVESTIGATE
+		print("SoundSeeker heard: ",sample.display_name)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,14 +77,27 @@ func _physics_process(delta: float) -> void:
 			sound_position = player.global_position
 			is_investigating = true
 			is_searching = false
+			current_state = EnemyState.CHASE
 
-	if is_investigating:
+	if current_state == EnemyState.SUSPICIOUS:
+		suspicious_time_left -= delta
+		velocity = Vector2.ZERO
+
+		if suspicious_time_left <= 0.0:
+			is_investigating = true
+			current_state = EnemyState.INVESTIGATE
+			print("SoundSeeker is investigating the faint sound...")
+
+		return
+
+	if current_state == EnemyState.INVESTIGATE or current_state == EnemyState.CHASE:
 		var distance := global_position.distance_to(sound_position)
 
 		if distance <= 8.0:
 			velocity = Vector2.ZERO
 			is_investigating = false
 			is_searching = true
+			current_state = EnemyState.SEARCH
 			search_time_left = SEARCH_DURATION
 			_choose_search_target()
 			print("SoundSeeker is searching...")
@@ -70,12 +107,13 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	if is_searching:
+	if current_state == EnemyState.SEARCH:
 		search_time_left -= delta
 
 		if search_time_left <= 0.0:
 			velocity = Vector2.ZERO
 			is_searching = false
+			current_state = EnemyState.PATROL
 			print("SoundSeeker stopped searching.")
 			return
 
@@ -86,6 +124,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+
+	if current_state != EnemyState.PATROL:
+		return
+
+		
 	if patrol_direction > 0.0:
 		if global_position.x >= patrol_target.x:
 			patrol_direction = -1.0
@@ -109,6 +152,8 @@ func _on_detection_area_body_entered(body: Node2D) -> void:
 		sound_position = player.global_position
 		is_investigating = true
 		is_searching = false
+		current_state = EnemyState.CHASE
+
 		print("SoundSeeker spotted Arin!")
 	else:
 		print("SoundSeeker cannot see Arin. An obstacle is blocking the view.")
@@ -124,3 +169,4 @@ func _can_see_player() -> bool:
 		return false
 
 	return line_of_sight.get_collider() == player
+ 
