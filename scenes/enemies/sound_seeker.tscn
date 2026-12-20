@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmeripfmpskyv"]
+
+[ext_resource type="Script" uid="uid://dm8n7o7rihpcg" path="res://scripts/enemies/sound_seeker.gd" id="1_jkp1g"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xgfbe"]
+radius = 16.0
+height = 40.0
+
+[node name="SoundSeeker" type="CharacterBody2D" unique_id=465005067]
+script = ExtResource("1_jkp1g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1092780244]
+shape = SubResource("CapsuleShape2D_xgfbe")
+
+[node name="EnemyVisual" type="ColorRect" parent="." unique_id=1163654598]
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+color = Color(0.45490196, 0.23529412, 0.27058825, 1)

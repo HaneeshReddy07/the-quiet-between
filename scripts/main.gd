@@ -87,3 +87,4 @@ func _show_message(message: String) -> void:
 
     if $HUD/HUDRoot/MessageLabel.text == message:
         $HUD/HUDRoot/MessageLabel.hide()
+        

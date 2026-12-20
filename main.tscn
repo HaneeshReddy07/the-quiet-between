@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://djedsuhfydj1j" path="res://scenes/puzzles/storm_door.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://d22ml1tmg6m37" path="res://scenes/puzzles/wind_mechanism.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://biq5gwkegdg2f" path="res://scenes/puzzles/rain_mechanism.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://bmeripfmpskyv" path="res://scenes/enemies/sound_seeker.tscn" id="10_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 40)
@@ -103,3 +104,7 @@ theme_override_font_sizes/font_size = 20
 text = "CONTROLS: R = RAIN  |  F = WIND  |  C = COMBINE  |  E = STORM"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("10_4c57u")]
+position = Vector2(250, 0)
+player = NodePath("../Player")
