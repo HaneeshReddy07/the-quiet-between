@@ -48,6 +48,12 @@ func _on_sound_emitted(sample: SoundSample) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if player != null:
+		if $DetectionArea.overlaps_body(player) and _can_see_player():
+			sound_position = player.global_position
+			is_investigating = true
+			is_searching = false
+
 	if is_investigating:
 		var distance := global_position.distance_to(sound_position)
 
@@ -96,16 +102,25 @@ func _choose_search_target() -> void:
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
-	if body == player:
+	if body != player:
+		return
+
+	if _can_see_player():
 		sound_position = player.global_position
 		is_investigating = true
 		is_searching = false
-		print("SoundSeeker spotted Arin!") # Replace with function body.
+		print("SoundSeeker spotted Arin!")
+	else:
+		print("SoundSeeker cannot see Arin. An obstacle is blocking the view.")
 
+func _can_see_player() -> bool:
+	if player == null:
+		return false
 
-func _on_detection_area_body_exited(body: Node2D) -> void:
-	if body == player:
-		sound_position = player.global_position
-		print("SoundSeeker lost sight of Arin!")
-		
-		
+	line_of_sight.target_position = line_of_sight.to_local(player.global_position)
+	line_of_sight.force_raycast_update()
+	
+	if not line_of_sight.is_colliding():
+		return false
+
+	return line_of_sight.get_collider() == player
