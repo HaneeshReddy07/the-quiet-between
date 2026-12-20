@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn6fsl87v07pc" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="2_0xm2m"]
-[ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/strom.tres" id="2_7mycd"]
+[ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/storm.tres" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="3_1bvp3"]
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="4_lquwl"]
 [ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="5_lquwl"]

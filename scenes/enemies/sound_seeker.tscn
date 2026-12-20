@@ -6,6 +6,9 @@
 radius = 16.0
 height = 40.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
+radius = 180.0
+
 [node name="SoundSeeker" type="CharacterBody2D" unique_id=465005067]
 script = ExtResource("1_jkp1g")
 
@@ -18,3 +21,13 @@ offset_top = -20.0
 offset_right = 16.0
 offset_bottom = 20.0
 color = Color(0.45490196, 0.23529412, 0.27058825, 1)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2069818826]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=731157168]
+shape = SubResource("CircleShape2D_4c57u")
+
+[node name="LineOfSight" type="RayCast2D" parent="." unique_id=109434523]
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
