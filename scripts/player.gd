@@ -1,5 +1,11 @@
 extends CharacterBody2D
 
+signal health_changed(current_health: float, max_health: float)
+
+var max_health: float = 100.0
+var current_health: float = 100.0
+
+
 @export var speed: float = 150.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -34,3 +40,15 @@ func get_direction(input_vector: Vector2) -> String:
 func play_animation(animation_name: String) -> void:
 	if anim.animation != animation_name:
 		anim.play(animation_name)
+
+func take_damage(amount: float) -> void:
+	if amount <= 0.0 or current_health <= 0.0:
+		return
+
+	current_health = maxf(current_health - amount, 0.0)
+	health_changed.emit(current_health, max_health)
+
+	print("Arin health: ", current_health, "/", max_health)
+
+	if current_health <= 0.0:
+		print("Arin has been defeated!")

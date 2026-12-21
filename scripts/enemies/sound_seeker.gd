@@ -1,5 +1,6 @@
 extends  CharacterBody2D
 
+
 @export var player: CharacterBody2D
 @export var move_speed: float = 70.0
 @onready var line_of_sight: RayCast2D = $LineOfSight
@@ -12,6 +13,10 @@ const SEARCH_RADIUS: float = 60.0
 
 const SUSPICIOUS_DURATION: float = 2.0
 const SUSPICIOUS_THRESHOLD: float = 0.30
+
+const ATTACK_RANGE: float = 32.0
+const ATTACK_COOLDOWN: float = 1.5
+const ATTACK_DAMAGE: float = 10.0
 
 const PATROL_DISTANCE: float = 80.0
 const PATROL_SPEED: float = 35.0
@@ -35,6 +40,7 @@ var search_target : Vector2 = Vector2.ZERO
 var search_time_left: float = 0.0
 
 var suspicious_time_left: float = 0.0
+var attack_cooldown_left: float = 0.0
 
 var patrol_origin: Vector2 = Vector2.ZERO
 var patrol_target: Vector2 = Vector2.ZERO
@@ -77,7 +83,10 @@ func _physics_process(delta: float) -> void:
 			sound_position = player.global_position
 			is_investigating = true
 			is_searching = false
-			current_state = EnemyState.CHASE
+			if global_position.distance_to(player.global_position) <= ATTACK_RANGE:
+				current_state = EnemyState.ATTACK
+			else:
+				current_state = EnemyState.CHASE
 
 	if current_state == EnemyState.SUSPICIOUS:
 		suspicious_time_left -= delta
@@ -90,19 +99,28 @@ func _physics_process(delta: float) -> void:
 
 		return
 
-	if current_state == EnemyState.INVESTIGATE or current_state == EnemyState.CHASE:
-		var distance := global_position.distance_to(sound_position)
+	if current_state == EnemyState.ATTACK:
+		velocity = Vector2.ZERO
 
-		if distance <= 8.0:
-			velocity = Vector2.ZERO
-			is_investigating = false
-			is_searching = true
-			current_state = EnemyState.SEARCH
-			search_time_left = SEARCH_DURATION
-			_choose_search_target()
-			print("SoundSeeker is searching...")
+		if player == null:
+			current_state = EnemyState.PATROL
 			return
 
+		if global_position.distance_to(player.global_position) > ATTACK_RANGE or not _can_see_player():
+			sound_position = player.global_position
+			current_state = EnemyState.CHASE
+			return
+
+		attack_cooldown_left -= delta
+
+		if attack_cooldown_left <= 0.0:
+			player.call("take_damage", ATTACK_DAMAGE)
+			print("SoundSeeker attacks Arin!")
+			attack_cooldown_left = ATTACK_COOLDOWN
+
+		return
+
+	if current_state == EnemyState.CHASE or current_state == EnemyState.INVESTIGATE:
 		velocity = global_position.direction_to(sound_position) * move_speed
 		move_and_slide()
 		return
