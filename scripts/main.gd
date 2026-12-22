@@ -2,9 +2,17 @@ extends Node2D
 
 @export var storm_sample: SoundSample
 
+@onready var player: CharacterBody2D = $Player
+@onready var game_over_panel: Control = $HUD/HUD/HUDRoot/HUD/HUDRoot/GameOverPanel
+@onready var restart_button: Button = $HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer/RestartButton
 
 func _ready() -> void:
     print("MURMURWAKE is running!")
+
+    player.health_changed.connect(_on_player_health_changed)
+    restart_button.pressed.connect(_on_restart_button_pressed)
+    game_over_panel.hide()
+
     SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
     
     $HUD/HUDRoot/MessageLabel.hide()
@@ -88,3 +96,11 @@ func _show_message(message: String) -> void:
     if $HUD/HUDRoot/MessageLabel.text == message:
         $HUD/HUDRoot/MessageLabel.hide()
         
+func _on_player_health_changed(current_health: float, _max_healt: float) -> void:
+    if current_health <= 0.0:
+        game_over_panel.show()
+        print("GAME OVER - SIGNAL LOST")
+
+
+func  _on_restart_button_pressed() -> void:
+    get_tree().reload_current_scene()

@@ -42,11 +42,26 @@ var search_time_left: float = 0.0
 var suspicious_time_left: float = 0.0
 var attack_cooldown_left: float = 0.0
 
+var max_health: float = 50.0
+var current_health: float = 50.0
+
+func take_damage(amount: float) -> void:
+	if amount <= 0.0 or current_health <= 0.0:
+		return
+
+	current_health = maxf(current_health - amount, 0.0)
+	print("SoundSeeker health: ", current_health, "/", max_health)
+
+	if current_health <= 0.0:
+		print("SoundSeeker defeated!")
+		queue_free()
+
 var patrol_origin: Vector2 = Vector2.ZERO
 var patrol_target: Vector2 = Vector2.ZERO
 var patrol_direction: float = 1.0
 
 func _ready() -> void:
+	add_to_group("enemies")
 	SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
 	patrol_origin = global_position
 	patrol_target = patrol_origin + Vector2(PATROL_DISTANCE, 0.0)
@@ -78,6 +93,12 @@ func _on_sound_emitted(sample: SoundSample) -> void:
 
 
 func _physics_process(delta: float) -> void:
+
+	if player != null and player.current_health <= 0.0:
+		velocity = Vector2.ZERO
+		return
+
+
 	if player != null:
 		if $DetectionArea.overlaps_body(player) and _can_see_player():
 			sound_position = player.global_position
@@ -121,9 +142,17 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if current_state == EnemyState.CHASE or current_state == EnemyState.INVESTIGATE:
-		velocity = global_position.direction_to(sound_position) * move_speed
-		move_and_slide()
-		return
+		var distance := global_position.distance_to(sound_position)
+
+		if distance <= 8.0:
+			velocity = Vector2.ZERO
+			is_investigating = false
+			is_searching = true
+			current_state = EnemyState.SEARCH
+			search_time_left = SEARCH_DURATION
+			_choose_search_target()
+			print("SoundSeeker is searching...")
+			return
 
 	if current_state == EnemyState.SEARCH:
 		search_time_left -= delta

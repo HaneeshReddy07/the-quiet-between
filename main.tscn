@@ -105,6 +105,34 @@ text = "CONTROLS: R = RAIN  |  F = WIND  |  C = COMBINE  |  E = STORM"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="GameOverPanel" type="Control" parent="HUD/HUDRoot" unique_id=447451939]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DimBackground" type="ColorRect" parent="HUD/HUDRoot/GameOverPanel" unique_id=1478844512]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.7490196)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/HUDRoot/GameOverPanel" unique_id=2045687112]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/HUDRoot/GameOverPanel/CenterContainer" unique_id=369869354]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1196332077]
+layout_mode = 2
+text = "SIGNAL LOST
+"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1093316189]
+layout_mode = 2
+
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("10_4c57u")]
 position = Vector2(250, 0)
 player = NodePath("../Player")
