@@ -37,6 +37,9 @@ func _physics_process(_delta: float) -> void:
 		move_and_slide()
 		return
 
+	if Input.is_action_just_pressed("attack"):
+		_try_attack()
+
 	var input_vector: Vector2 = Input.get_vector(
 		"move_left",
 		"move_right",
@@ -99,13 +102,6 @@ func take_damage(amount: float, source_position: Vector2 = Vector2.ZERO) -> void
 	if current_health<= 0.0:
 		print("Arin has been defeated")
 
-func _unhandled_input(event: InputEvent) -> void:
-	
-	if event.is_action_pressed("attack"):
-		
-		_try_attack()
-
-
 func _try_attack() -> void:
 	if current_health <= 0.0:
 		return
@@ -113,11 +109,13 @@ func _try_attack() -> void:
 	if attack_cooldown_left > 0.0:
 		return
 
-	attack_cooldown_left = ATTACK_COOLDOWN
+	var enemies = get_tree().get_nodes_in_group("enemies")
 
-	var attack_direction := last_direction.normalized()
+	print("ATTACK INPUT DETECTED!")
+	print("Enemies found: ", enemies.size())
 
-	for enemy in get_tree().get_nodes_in_group("enemies"):
+	var hit_enemy := false
+	for enemy in enemies:
 		if not is_instance_valid(enemy):
 			continue
 
@@ -125,15 +123,24 @@ func _try_attack() -> void:
 			continue
 
 		var offset: Vector2 = enemy.global_position - global_position
+		var distance := offset.length()
 
-		if offset.length() > ATTACK_RANGE:
+		print("Enemy distance: ", distance)
+
+		if distance > ATTACK_RANGE or distance == 0.0:
 			continue
 
-		if offset.length() == 0.0:
-			continue
+		var attack_direction := last_direction.normalized()
 
 		if attack_direction.dot(offset.normalized()) < 0.25:
+			print("Enemy is not in front of Arin.")
 			continue
 
 		enemy.take_damage(ATTACK_DAMAGE, global_position)
+		hit_enemy = true
 		print("Arin attacks SoundSeeker!")
+
+	if not hit_enemy:
+		print("Attack missed!")
+
+	attack_cooldown_left = ATTACK_COOLDOWN
