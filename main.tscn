@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn6fsl87v07pc" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cmbnkkvkuxrr3" path="res://scenes/enemies/resonant_warden.tscn" id="2_4c57u"]
 [ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/storm.tres" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="3_1bvp3"]
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="4_lquwl"]
@@ -22,6 +23,10 @@ radius = 24.0
 [node name="Main" type="Node2D" unique_id=1488494754]
 script = ExtResource("1_ig7tw")
 storm_sample = ExtResource("2_7mycd")
+
+[node name="ResonantWarden" parent="." unique_id=242277201 node_paths=PackedStringArray("player") instance=ExtResource("2_4c57u")]
+position = Vector2(350, 0)
+player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1421800613 instance=ExtResource("2_0xm2m")]
 
@@ -132,6 +137,25 @@ horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1093316189]
 layout_mode = 2
+
+[node name="BossHealthLabel" type="Label" parent="HUD/HUDRoot" unique_id=1369239385]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 12.0
+offset_right = 605.0
+offset_bottom = 61.0
+text = "THE RESONANT WARDEN — 300 HP
+"
+
+[node name="BossHealthBar" type="ProgressBar" parent="HUD/HUDRoot" unique_id=483467836]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 40.0
+offset_right = 605.0
+offset_bottom = 62.0
+max_value = 300.0
+value = 300.0
+show_percentage = false
 
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("10_4c57u")]
 position = Vector2(250, 0)

@@ -5,12 +5,21 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 @onready var game_over_panel: Control = $HUD/HUDRoot/GameOverPanel
 @onready var restart_button: Button = $HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer/RestartButton
+@onready var resonant_warden = $ResonantWarden
+@onready var boss_health_bar: ProgressBar = $HUD/HUDRoot/BossHealthBar
+@onready var boss_health_label: Label = $HUD/HUDRoot/BossHealthLabel
 
 func _ready() -> void:
 	print("MURMURWAKE is running!")
 
 	player.health_changed.connect(_on_player_health_changed)
 	restart_button.pressed.connect(_on_restart_button_pressed)
+	resonant_warden.health_changed.connect(_on_boss_health_changed)
+	resonant_warden.boss_defeated.connect(_on_boss_defeated)
+
+	boss_health_bar.max_value = 300.0
+	boss_health_bar.value = 300.0
+	boss_health_label.text = "THE RESONANT WARDEN — 300 HP"
 	game_over_panel.hide()
 
 	SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
@@ -104,3 +113,17 @@ func _on_player_health_changed(current_health: float, _max_healt: float) -> void
 
 func  _on_restart_button_pressed() -> void:
 	get_tree().reload_current_scene()
+
+func _on_boss_health_changed(current_health: float, max_health: float) -> void:
+	boss_health_bar.max_value = max_health
+	boss_health_bar.value = current_health
+
+	boss_health_label.text = "THE RESONANT WARDEN — %d / %d HP" % [
+		roundi(current_health),
+		roundi(max_health)
+	]
+
+func _on_boss_defeated() -> void:
+	boss_health_bar.hide()
+	boss_health_label.hide()
+	print("BOSS DEFEATED — VICTORY!")
