@@ -45,16 +45,72 @@ var attack_cooldown_left: float = 0.0
 var max_health: float = 50.0
 var current_health: float = 50.0
 
-func take_damage(amount: float) -> void:
-	if amount <= 0.0 or current_health <= 0.0:
+const KNOCKBACK_FORCE: float = 180.0
+const KNOCKBACK_DECAY: float = 900.0
+
+var knockback_velocity: Vector2 = Vector2.ZERO
+var hit_flash_time_left: float = 0.0
+var is_dying: bool = false
+
+func take_damage(amount: float, source_position: Vector2 = Vector2.ZERO) -> void:
+	if amount <= 0.0 or current_health <= 0.0 or is_dying:
 		return
 
 	current_health = maxf(current_health - amount, 0.0)
 	print("SoundSeeker health: ", current_health, "/", max_health)
 
 	if current_health <= 0.0:
-		print("SoundSeeker defeated!")
-		queue_free()
+		_die()
+		return
+
+	var direction := (global_position - source_position).normalized()
+
+	if direction == Vector2.ZERO:
+		direction = Vector2.LEFT
+
+	knockback_velocity = direction * KNOCKBACK_FORCE
+
+	$EnemyVisual.modulate = Color(1.0, 0.3, 0.3, 1.0)
+	hit_flash_time_left = 0.12
+
+func _process(delta: float) -> void:
+	if hit_flash_time_left > 0.0:
+		hit_flash_time_left -= delta
+
+		if hit_flash_time_left <= 0.0 and not is_dying:
+			$EnemyVisual.modulate = Color.WHITE
+
+func _die() -> void:
+	is_dying = true
+	set_physics_process(false)
+
+	velocity = Vector2.ZERO
+	knockback_velocity = Vector2.ZERO
+
+	collision_layer = 0
+	collision_mask = 0
+
+	$CollisionShape2D.set_deferred("disabled", true)
+	$DetectionArea/CollisionShape2D.set_deferred("disabled", true)
+
+	var death_tween := create_tween()
+	death_tween.tween_property(
+		$EnemyVisual,
+		"modulate",
+		Color(1.0, 1.0, 1.0, 0.0),
+		0.4
+	)
+
+	death_tween.parallel().tween_property(
+		$EnemyVisual,
+		"scale",
+		Vector2.ZERO,
+		0.4
+	)
+
+	death_tween.finished.connect(queue_free)
+
+	print("SoundSeeker defeated!")
 
 var patrol_origin: Vector2 = Vector2.ZERO
 var patrol_target: Vector2 = Vector2.ZERO
@@ -98,6 +154,10 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
+	knockback_velocity = knockback_velocity.move_toward(
+		Vector2.ZERO,
+		KNOCKBACK_DECAY * delta
+	)
 
 	if player != null:
 		if $DetectionArea.overlaps_body(player) and _can_see_player():
@@ -111,7 +171,8 @@ func _physics_process(delta: float) -> void:
 
 	if current_state == EnemyState.SUSPICIOUS:
 		suspicious_time_left -= delta
-		velocity = Vector2.ZERO
+		velocity = knockback_velocity
+		move_and_slide()
 
 		if suspicious_time_left <= 0.0:
 			is_investigating = true
@@ -121,7 +182,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if current_state == EnemyState.ATTACK:
-		velocity = Vector2.ZERO
+		velocity = knockback_velocity
+		move_and_slide()
 
 		if player == null:
 			current_state = EnemyState.PATROL
@@ -135,7 +197,7 @@ func _physics_process(delta: float) -> void:
 		attack_cooldown_left -= delta
 
 		if attack_cooldown_left <= 0.0:
-			player.call("take_damage", ATTACK_DAMAGE)
+			player.call("take_damage", ATTACK_DAMAGE, global_position)
 			print("SoundSeeker attacks Arin!")
 			attack_cooldown_left = ATTACK_COOLDOWN
 
@@ -153,6 +215,10 @@ func _physics_process(delta: float) -> void:
 			_choose_search_target()
 			print("SoundSeeker is searching...")
 			return
+		velocity = global_position.direction_to(sound_position) * move_speed + knockback_velocity
+		move_and_slide()
+		return
+
 
 	if current_state == EnemyState.SEARCH:
 		search_time_left -= delta
@@ -167,7 +233,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(search_target) <= 8.0:
 			_choose_search_target()
 
-		velocity = global_position.direction_to(search_target) * move_speed * 0.6
+		velocity = global_position.direction_to(search_target) * move_speed * 0.6 + knockback_velocity
 		move_and_slide()
 		return
 
@@ -183,7 +249,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.x <= patrol_origin.x:
 			patrol_direction = 1.0
 
-	velocity = Vector2(patrol_direction * PATROL_SPEED, 0.0)
+	velocity = Vector2(patrol_direction * PATROL_SPEED, 0.0) + knockback_velocity
 	move_and_slide()
 func _choose_search_target() -> void:
 	var direction := Vector2.from_angle(randf_range(0.0, TAU))
@@ -213,7 +279,7 @@ func _can_see_player() -> bool:
 	line_of_sight.force_raycast_update()
 	
 	if not line_of_sight.is_colliding():
+		
 		return false
 
 	return line_of_sight.get_collider() == player
- 

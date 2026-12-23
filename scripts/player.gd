@@ -18,7 +18,15 @@ const ATTACK_COOLDOWN: float =  0.5
 
 var attack_cooldown_left: float = 0.0
 
+const KNOCKBACK_FORCE: float = 260.0
+const KNOCKBACK_DECAY: float = 1000.0
+
+var knockback_velocity: Vector2 = Vector2.ZERO
+var hit_flash_time_left: float = 0.0
+
 func _physics_process(_delta: float) -> void:
+
+
 
 	if attack_cooldown_left > 0.0:
 		attack_cooldown_left = maxf(attack_cooldown_left - _delta, 0.0)
@@ -36,7 +44,12 @@ func _physics_process(_delta: float) -> void:
         "move_down"
 	)
 
-	velocity = input_vector * speed
+	knockback_velocity = knockback_velocity.move_toward(
+		Vector2.ZERO,
+		KNOCKBACK_DECAY * _delta
+	)
+
+	velocity = input_vector * speed + knockback_velocity
 	move_and_slide()
 
 	if input_vector != Vector2.ZERO:
@@ -45,6 +58,13 @@ func _physics_process(_delta: float) -> void:
 	else:
 		play_animation("idle_" + get_direction(last_direction))
 
+
+func _process(delta: float) -> void:
+	if hit_flash_time_left > 0.0:
+		hit_flash_time_left -= delta
+
+		if hit_flash_time_left <= 0.0:
+			anim.modulate = Color.WHITE
 
 func get_direction(input_vector: Vector2) -> String:
 	if abs(input_vector.x) > abs(input_vector.y):
@@ -57,20 +77,32 @@ func play_animation(animation_name: String) -> void:
 	if anim.animation != animation_name:
 		anim.play(animation_name)
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, source_position: Vector2 = Vector2.ZERO) -> void:
 	if amount <= 0.0 or current_health <= 0.0:
 		return
 
 	current_health = maxf(current_health - amount, 0.0)
-	health_changed.emit(current_health, max_health)
 
+	var knockback_direction := (global_position - source_position).normalized()
+
+	if knockback_direction == Vector2.ZERO:
+		knockback_direction = -last_direction.normalized()
+
+	knockback_velocity = knockback_direction * KNOCKBACK_FORCE
+
+	anim.modulate = Color(1.0, 0.3, 0.3, 1.0)
+	hit_flash_time_left = 0.12
+
+	health_changed.emit(current_health, max_health)
 	print("Arin health: ", current_health, "/", max_health)
 
-	if current_health <= 0.0:
-		print("Arin has been defeated!")
+	if current_health<= 0.0:
+		print("Arin has been defeated")
 
 func _unhandled_input(event: InputEvent) -> void:
+	
 	if event.is_action_pressed("attack"):
+		
 		_try_attack()
 
 
@@ -103,5 +135,5 @@ func _try_attack() -> void:
 		if attack_direction.dot(offset.normalized()) < 0.25:
 			continue
 
-		enemy.take_damage(ATTACK_DAMAGE)
+		enemy.take_damage(ATTACK_DAMAGE, global_position)
 		print("Arin attacks SoundSeeker!")
