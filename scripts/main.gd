@@ -9,17 +9,25 @@ extends Node2D
 @onready var boss_health_bar: ProgressBar = $HUD/HUDRoot/BossHealthBar
 @onready var boss_health_label: Label = $HUD/HUDRoot/BossHealthLabel
 
+var victory_dialog: AcceptDialog
+
 func _ready() -> void:
 	print("MURMURWAKE is running!")
+
+	victory_dialog = AcceptDialog.new()
+	victory_dialog.title = "VICTORY!"
+	victory_dialog.dialog_text = "THE RESONANT WARDEN HAS FALLEN!\n\nYOU SAVED MURMURWAKE!"
+	victory_dialog.ok_button_text = "CONTINUE"
+	add_child(victory_dialog)
 
 	player.health_changed.connect(_on_player_health_changed)
 	restart_button.pressed.connect(_on_restart_button_pressed)
 	resonant_warden.health_changed.connect(_on_boss_health_changed)
 	resonant_warden.boss_defeated.connect(_on_boss_defeated)
 
-	boss_health_bar.max_value = 300.0
-	boss_health_bar.value = 300.0
-	boss_health_label.text = "THE RESONANT WARDEN — 300 HP"
+	boss_health_bar.max_value = 120.0
+	boss_health_bar.value = 120.0
+	boss_health_label.text = "THE RESONANT WARDEN — 120 HP"
 	game_over_panel.hide()
 
 	SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
@@ -127,3 +135,4 @@ func _on_boss_defeated() -> void:
 	boss_health_bar.hide()
 	boss_health_label.hide()
 	print("BOSS DEFEATED — VICTORY!")
+	victory_dialog.popup_centered()

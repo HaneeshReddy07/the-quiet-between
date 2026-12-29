@@ -6,13 +6,13 @@ signal boss_defeated
 @export var player: CharacterBody2D
 @export var  detection_radius: float = 260.0
 
-const MAX_HEALTH: float = 300.0
+const MAX_HEALTH: float = 120.0
 
-const SONIC_WAVE_DAMAGE: float = 15.0
-const CHARGE_DAMAGE: float = 20.0
-const EXPLOSION_DAMAGE: float = 25.0
+const SONIC_WAVE_DAMAGE: float = 8.0
+const CHARGE_DAMAGE: float = 10.0
+const EXPLOSION_DAMAGE: float = 12.0
 
-const ATTACK_RECOVERY: float = 1.0
+const ATTACK_RECOVERY: float = 2.0
 
 enum BossState {
 	IDLE,
@@ -99,7 +99,7 @@ func _begin_attack() -> void:
 			state_timer = 0.9
 
 	if phase_two:
-		state_timer *= 0.7
+		state_timer *= 0.9
 
 func _execute_attack() -> void:
 	next_attack = (next_attack + 1) % 3
@@ -120,8 +120,8 @@ func _sonic_wave() -> void:
 	var damage: float = SONIC_WAVE_DAMAGE
 
 	if phase_two:
-		wave_range = 220.0
-		damage = 20.0
+		wave_range = 190.0
+		damage = 10.0
 
 	if global_position.distance_to(player.global_position) <= wave_range:
 		_damage_player(damage)
@@ -134,9 +134,9 @@ func _start_charge() -> void:
 
 	charge_direction = global_position.direction_to(player.global_position)
 	charge_has_hit = false
-	charge_speed = 240.0 if not phase_two else 310.0
+	charge_speed = 240.0 if not phase_two else 280.0
 
-	state_timer = 0.7 if not phase_two else 0.9
+	state_timer = 0.7 if not phase_two else 0.75
 	current_state = BossState.CHARGING
 
 func _update_charge(delta: float) -> void:
@@ -147,7 +147,7 @@ func _update_charge(delta: float) -> void:
 
 	if not charge_has_hit:
 		if global_position.distance_to(player.global_position) <= 42.0:
-			_damage_player(CHARGE_DAMAGE if not phase_two else 25.0)
+			_damage_player(CHARGE_DAMAGE if not phase_two else 12.0)
 			charge_has_hit = true
 
 	if state_timer <= 0.0:
@@ -162,8 +162,8 @@ func _sound_explosion() -> void:
 	var damage: float = EXPLOSION_DAMAGE
 
 	if phase_two:
-		explosion_range = 145.0
-		damage = 30.0
+		explosion_range = 120.0
+		damage = 14.0
 
 	if global_position.distance_to(player.global_position) <= explosion_range:
 		_damage_player(damage)

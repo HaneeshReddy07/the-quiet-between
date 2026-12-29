@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 signal health_changed(current_health: float, max_health: float)
 
-var max_health: float = 100.0
-var current_health: float = 100.0
+var max_health: float = 150.0
+var current_health: float = 150.0
 
 
 @export var speed: float = 150.0
