@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SoundInventoryManager="*uid://o5w3gsblxes2"
 InventoryManager="*uid://bi57a1ak1aqa"
+GameState="*res://scripts/world/game_state.gd"
 
 [display]
 
