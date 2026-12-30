@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cn6fsl87v07pc" path="res://scripts/main.gd" id="1_0xuaw"]
 [ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/storm.tres" id="2_8lgs1"]
-[ext_resource type="PackedScene" uid="uid://cmbnkkvkuxrr3" path="res://scenes/enemies/resonant_warden.tscn" id="3_k35we"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="3_8lgs1"]
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="4_chnia"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="4_k35we"]
 [ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="5_06e63"]
 [ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="6_b6a2o"]
 [ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="7_15c7y"]
@@ -26,9 +27,12 @@ radius = 24.0
 script = ExtResource("1_0xuaw")
 storm_sample = ExtResource("2_8lgs1")
 
-[node name="ResonantWarden" parent="." unique_id=242277201 node_paths=PackedStringArray("player") instance=ExtResource("3_k35we")]
-position = Vector2(350, 0)
-player = NodePath("../Player")
+[node name="ResonanceCheckpoint" parent="." unique_id=1872030570 instance=ExtResource("3_8lgs1")]
+position = Vector2(-180, -60)
+
+[node name="LevelExit" parent="." unique_id=457778454 instance=ExtResource("4_k35we")]
+position = Vector2(320, 0)
+required_sound = &"storm"
 
 [node name="Player" parent="." unique_id=1421800613 instance=ExtResource("4_chnia")]
 
@@ -140,25 +144,6 @@ horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1093316189]
 layout_mode = 2
-
-[node name="BossHealthLabel" type="Label" parent="HUD/HUDRoot" unique_id=1369239385]
-layout_mode = 0
-offset_left = 305.0
-offset_top = 12.0
-offset_right = 605.0
-offset_bottom = 61.0
-text = "THE RESONANT WARDEN — 300 HP
-"
-
-[node name="BossHealthBar" type="ProgressBar" parent="HUD/HUDRoot" unique_id=483467836]
-layout_mode = 0
-offset_left = 305.0
-offset_top = 40.0
-offset_right = 605.0
-offset_bottom = 62.0
-max_value = 300.0
-value = 300.0
-show_percentage = false
 
 [node name="InventoryUI" parent="HUD/HUDRoot" unique_id=1122971231 instance=ExtResource("11_x0sy0")]
 layout_mode = 0
