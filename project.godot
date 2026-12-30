@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SoundInventoryManager="*uid://o5w3gsblxes2"
+InventoryManager="*uid://bi57a1ak1aqa"
 
 [display]
 

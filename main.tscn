@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d22ml1tmg6m37" path="res://scenes/puzzles/wind_mechanism.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://biq5gwkegdg2f" path="res://scenes/puzzles/rain_mechanism.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://bmeripfmpskyv" path="res://scenes/enemies/sound_seeker.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bmnhy43j7ed2c" path="res://scenes/resource_pickup.tscn" id="12_dg77c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(200, 40)
@@ -160,3 +161,6 @@ show_percentage = false
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("10_4c57u")]
 position = Vector2(250, 0)
 player = NodePath("../Player")
+
+[node name="ResourcePickup" parent="." unique_id=1022713220 instance=ExtResource("12_dg77c")]
+position = Vector2(250, 200)

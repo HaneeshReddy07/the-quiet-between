@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bmnhy43j7ed2c"]
+
+[ext_resource type="Script" uid="uid://cqwuli64c0cvc" path="res://scripts/inventory/resource_pickup.gd" id="1_65asl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l8h3i"]
+radius = 16.0
+
+[node name="ResourcePickup" type="Area2D" unique_id=1022713220]
+script = ExtResource("1_65asl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1613516517]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859652979]
+shape = SubResource("CircleShape2D_l8h3i")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1077290588]
+position = Vector2(-1.7135715, 2.666665)
+scale = Vector2(0.39698493, 0.6666667)
+polygon = PackedVector2Array(-84, -50, 95, -52, 87, 37, -104, 41)
