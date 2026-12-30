@@ -133,5 +133,3 @@ func _on_boss_defeated() -> void:
 	print("BOSS DEFEATED — VICTORY!")
 	victory_dialog.popup_centered()
 
-
-l
