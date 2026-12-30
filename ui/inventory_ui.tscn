@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c4xr802hwx53e"]
+
+[ext_resource type="Script" uid="uid://6te3uqc77vlu" path="res://scripts/inventory/inventory_ui.gd" id="1_7v2e4"]
+
+[node name="InventoryUI" type="Control" unique_id=1122971231]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1_7v2e4")

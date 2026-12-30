@@ -8,7 +8,10 @@ extends Node2D
 @onready var resonant_warden = $ResonantWarden
 @onready var boss_health_bar: ProgressBar = $HUD/HUDRoot/BossHealthBar
 @onready var boss_health_label: Label = $HUD/HUDRoot/BossHealthLabel
+@onready var inventory_ui: InventoryUI = $HUD/HUDRoot/InventoryUI
 
+var player_health_label: Label
+var player_health_bar: ProgressBar
 var victory_dialog: AcceptDialog
 
 func _ready() -> void:
@@ -29,6 +32,12 @@ func _ready() -> void:
 	boss_health_bar.value = 120.0
 	boss_health_label.text = "THE RESONANT WARDEN — 120 HP"
 	game_over_panel.hide()
+	_setup_player_health_hud()
+	_fix_game_over_layout()
+
+	if inventory_ui != null:
+		inventory_ui.set_player(player)
+		inventory_ui.visibility_toggled.connect(player.set_ui_blocking)
 
 	SoundInventoryManager.sound_emitted.connect(_on_sound_emitted)
 
@@ -36,7 +45,7 @@ func _ready() -> void:
 
 	var hint_label: Label = $HUD/HUDRoot/HintLabel
 
-	hint_label.text = "CONTROLS: R = RAIN | F = WIND | E = STORM | C = COMBINE RAIN + WIND"
+	hint_label.text = "CONTROLS: R = RAIN | F = WIND | E = STORM | C = COMBINE | I = PACK"
 	hint_label.show()
 
 	hint_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -46,6 +55,9 @@ func _ready() -> void:
 	hint_label.offset_bottom = -10
 
 func _unhandled_input(event: InputEvent) -> void:
+	if inventory_ui != null and inventory_ui.is_open():
+		return
+
 	if event.is_action_pressed("combine_sounds"):
 		var _combined: bool = SoundInventoryManager.combine_sounds(
 			&"rain",
@@ -110,8 +122,16 @@ func _show_message(message: String) -> void:
 	if $HUD/HUDRoot/MessageLabel.text == message:
 		$HUD/HUDRoot/MessageLabel.hide()
 
-func _on_player_health_changed(current_health: float, _max_healt: float) -> void:
+func _on_player_health_changed(current_health: float, max_health: float) -> void:
+	if player_health_bar != null:
+		player_health_bar.max_value = max_health
+		player_health_bar.value = current_health
+	if player_health_label != null:
+		player_health_label.text = "ARIN — %d / %d HP" % [roundi(current_health), roundi(max_health)]
+
 	if current_health <= 0.0:
+		if inventory_ui != null and inventory_ui.is_open():
+			inventory_ui.close_inventory()
 		game_over_panel.show()
 		print("GAME OVER - SIGNAL LOST")
 
@@ -133,3 +153,25 @@ func _on_boss_defeated() -> void:
 	print("BOSS DEFEATED — VICTORY!")
 	victory_dialog.popup_centered()
 
+func _setup_player_health_hud() -> void:
+	var hud_root: Control = $HUD/HUDRoot
+
+	player_health_label = Label.new()
+	player_health_label.position = Vector2(16, 12)
+	player_health_label.text = "ARIN — %d / %d HP" % [roundi(player.current_health), roundi(player.max_health)]
+	hud_root.add_child(player_health_label)
+
+	player_health_bar = ProgressBar.new()
+	player_health_bar.position = Vector2(16, 38)
+	player_health_bar.size = Vector2(220, 18)
+	player_health_bar.max_value = player.max_health
+	player_health_bar.value = player.current_health
+	player_health_bar.show_percentage = false
+	hud_root.add_child(player_health_bar)
+
+func _fix_game_over_layout() -> void:
+	game_over_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	$HUD/HUDRoot/GameOverPanel/DimBackground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	$HUD/HUDRoot/GameOverPanel/CenterContainer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	restart_button.text = "RESTART"
+	restart_button.custom_minimum_size = Vector2(180, 44)

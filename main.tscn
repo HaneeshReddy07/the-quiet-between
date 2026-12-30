@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d22ml1tmg6m37" path="res://scenes/puzzles/wind_mechanism.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://biq5gwkegdg2f" path="res://scenes/puzzles/rain_mechanism.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://bmeripfmpskyv" path="res://scenes/enemies/sound_seeker.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://c4xr802hwx53e" path="res://ui/inventory_ui.tscn" id="11_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://bmnhy43j7ed2c" path="res://scenes/resource_pickup.tscn" id="12_dg77c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
@@ -83,6 +84,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="MessageLabel" type="Label" parent="HUD/HUDRoot" unique_id=188912539]
 layout_mode = 1
@@ -158,9 +160,24 @@ max_value = 300.0
 value = 300.0
 show_percentage = false
 
+[node name="InventoryUI" parent="HUD/HUDRoot" unique_id=1122971231 instance=ExtResource("11_ycdy4")]
+layout_mode = 0
+
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("10_4c57u")]
 position = Vector2(250, 0)
 player = NodePath("../Player")
 
 [node name="ResourcePickup" parent="." unique_id=1022713220 instance=ExtResource("12_dg77c")]
 position = Vector2(250, 200)
+
+[node name="HerbsPickup" parent="." unique_id=2135770186 instance=ExtResource("12_dg77c")]
+position = Vector2(250, 200)
+item_id = &"herbs"
+
+[node name="StonePickup" parent="." unique_id=549739060 instance=ExtResource("12_dg77c")]
+position = Vector2(250, 200)
+item_id = &"stone"
+
+[node name="ScrapPicku" parent="." unique_id=1284740582 instance=ExtResource("12_dg77c")]
+position = Vector2(250, 200)
+item_id = &"scrap"
