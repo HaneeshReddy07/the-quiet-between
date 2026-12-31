@@ -5,11 +5,11 @@ signal level_changed(level_id: StringName)
 signal checkpoint_activated(level_id: StringName, position: Vector2)
 
 const LEVEL_SCENE_PATHS: Dictionary = {
-	&"forgotten_city": "res://scenes/world/forgotten_city.tscn",
-	&"sunken_station": "res://scenes/world/sunken_station.tscn",
-	&"silent_factory": "res://scenes/world/silent_factory.tscn",
-	&"lost_laboratory": "res://scenes/world/lost_laboratory.tscn",
-	&"last_signal": "res://scenes/world/last_signal.tscn",
+	&"forgotten_city": "res://scenes/levels/forgotten_city.tscn",
+	&"sunken_station": "res://scenes/levels/sunken_station.tscn",
+	&"silent_factory": "res://scenes/levels/silent_factory.tscn",
+	&"lost_laboratory": "res://scenes/levels/lost_laboratory.tscn",
+	&"last_signal": "res://scenes/levels/last_signal.tscn",
 }
 
 var current_level_id: StringName = &"forgotten_city"
@@ -85,3 +85,6 @@ func get_level_display_name(level_id: StringName) -> String:
 		&"last_signal":
 			return "Last Signal"
 	return String(level_id).capitalize()
+
+
+

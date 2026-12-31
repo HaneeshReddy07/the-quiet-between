@@ -119,4 +119,3 @@ func _make_box(bg: Color, border: Color, border_w: int, radius: int, pad_x: int,
 	box.content_margin_top = pad_y
 	box.content_margin_bottom = pad_y
 	return box
-

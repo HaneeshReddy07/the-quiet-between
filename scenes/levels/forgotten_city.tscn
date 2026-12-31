@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c57heufe43ycl"]
 
-[ext_resource type="Script" uid="uid://cn6fsl87v07pc" path="res://scripts/main.gd" id="1_0xuaw"]
+[ext_resource type="Script" uid="uid://dvupk6bbd50be" path="res://scripts/world/level_controller.gd" id="1_0xuaw"]
 [ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/storm.tres" id="2_8lgs1"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="3_8lgs1"]
 [ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="4_chnia"]
@@ -42,8 +42,15 @@ position = Vector2(0, -120)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall" unique_id=912415967]
 shape = SubResource("RectangleShape2D_0xm2m")
 
+[node name="ColorRect" type="ColorRect" parent="TestWall" unique_id=761592548]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.16470589, 0.2, 0.25882354, 1)
+
 [node name="SoundPickup" type="Area2D" parent="." unique_id=1595506620]
-position = Vector2(80, 0)
+position = Vector2(-420, -40)
 script = ExtResource("5_06e63")
 sound_sample = ExtResource("6_b6a2o")
 
@@ -51,7 +58,7 @@ sound_sample = ExtResource("6_b6a2o")
 shape = SubResource("CircleShape2D_ohpxv")
 
 [node name="WindPickup" type="Area2D" parent="." unique_id=51644893]
-position = Vector2(-80, 0)
+position = Vector2(440, -140)
 script = ExtResource("5_06e63")
 sound_sample = ExtResource("7_15c7y")
 
@@ -138,8 +145,7 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1196332077]
 layout_mode = 2
-text = "SIGNAL LOST
-"
+text = "SIGNAL LOST"
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1093316189]
@@ -149,20 +155,20 @@ layout_mode = 2
 layout_mode = 0
 
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("12_yrkoy")]
-position = Vector2(250, 0)
+position = Vector2(320, -100)
 player = NodePath("../Player")
 
 [node name="ResourcePickup" parent="." unique_id=1022713220 instance=ExtResource("13_tw65v")]
 position = Vector2(250, 200)
 
 [node name="HerbsPickup" parent="." unique_id=2135770186 instance=ExtResource("13_tw65v")]
-position = Vector2(250, 200)
+position = Vector2(210, 200)
 item_id = &"herbs"
 
 [node name="StonePickup" parent="." unique_id=549739060 instance=ExtResource("13_tw65v")]
-position = Vector2(250, 200)
+position = Vector2(480, -40)
 item_id = &"stone"
 
-[node name="ScrapPicku" parent="." unique_id=1284740582 instance=ExtResource("13_tw65v")]
-position = Vector2(250, 200)
+[node name="ScrapPickup" parent="." unique_id=1284740582 instance=ExtResource("13_tw65v")]
+position = Vector2(400, -220)
 item_id = &"scrap"
