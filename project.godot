@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MURMURWAKE"
-run/main_scene="res://ui/main_menu.tscn"
+run/main_scene="uid://56h5gtyxe85u"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
