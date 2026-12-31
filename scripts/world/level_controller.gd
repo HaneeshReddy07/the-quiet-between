@@ -2,7 +2,7 @@ extends Node2D
 class_name LevelController
 
 @export var level_id: StringName = &"forgotten_city"
-@export var objective_text: String = "Explore the ruins and open the path to Sunken Station."
+@export var objective_text: String = "Explore the ruins and open the path forward."
 @export var storm_sample: SoundSample
 
 @onready var player: CharacterBody2D = $Player
@@ -18,6 +18,12 @@ var player_health_label: Label
 var player_health_bar: ProgressBar
 var level_banner_label: Label
 var objective_label: Label
+
+# Optional final-boss nodes (used automatically in Level 5: Last Signal)
+var boss_node: Node = null
+var boss_health_label: Label = null
+var boss_health_bar: ProgressBar = null
+var victory_dialog: AcceptDialog = null
 
 
 func _ready() -> void:
@@ -40,6 +46,7 @@ func _ready() -> void:
 	game_over_panel.hide()
 	message_label.hide()
 	_setup_hud()
+	_setup_boss_if_present()
 	_show_level_banner()
 
 
@@ -89,6 +96,43 @@ func _setup_hud() -> void:
 	restart_button.custom_minimum_size = Vector2(180, 44)
 
 
+func _setup_boss_if_present() -> void:
+	boss_node = get_node_or_null("ResonantWarden")
+	if boss_node == null:
+		return
+
+	if boss_node.has_signal("health_changed"):
+		boss_node.health_changed.connect(_on_boss_health_changed)
+	if boss_node.has_signal("boss_defeated"):
+		boss_node.boss_defeated.connect(_on_boss_defeated)
+
+	boss_health_label = Label.new()
+	boss_health_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	boss_health_label.offset_top = 12.0
+	boss_health_label.offset_bottom = 36.0
+	boss_health_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_health_label.text = "THE RESONANT WARDEN — 120 / 120 HP"
+	hud_root.add_child(boss_health_label)
+
+	boss_health_bar = ProgressBar.new()
+	boss_health_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boss_health_bar.offset_left = -150.0
+	boss_health_bar.offset_top = 38.0
+	boss_health_bar.offset_right = 150.0
+	boss_health_bar.offset_bottom = 58.0
+	boss_health_bar.max_value = 120.0
+	boss_health_bar.value = 120.0
+	boss_health_bar.show_percentage = false
+	hud_root.add_child(boss_health_bar)
+
+	victory_dialog = AcceptDialog.new()
+	victory_dialog.title = "VICTORY!"
+	victory_dialog.dialog_text = "THE RESONANT WARDEN HAS FALLEN!\n\nThe Last Signal echoes across the ruins.\nYou found your sister's frequency.\n\nTHANK YOU FOR PLAYING MURMURWAKE!"
+	victory_dialog.ok_button_text = "PLAY AGAIN"
+	victory_dialog.confirmed.connect(_on_victory_play_again)
+	add_child(victory_dialog)
+
+
 func _show_level_banner() -> void:
 	level_banner_label.modulate.a = 0.0
 	var tween := create_tween()
@@ -133,7 +177,7 @@ func _on_sound_emitted(sample: SoundSample) -> void:
 			_show_message("Rain is falling.")
 
 
-func _on_checkpoint_activated(_level_id: StringName, _position: Vector2) -> void:
+func _on_checkpoint_activated(_lvl: StringName, _pos: Vector2) -> void:
 	_show_message("Resonance Checkpoint activated!")
 
 
@@ -155,6 +199,31 @@ func _on_player_health_changed(current_health: float, max_health: float) -> void
 		game_over_panel.show()
 
 
+func _on_boss_health_changed(current_health: float, max_health: float) -> void:
+	if boss_health_bar != null:
+		boss_health_bar.max_value = max_health
+		boss_health_bar.value = current_health
+	if boss_health_label != null:
+		boss_health_label.text = "THE RESONANT WARDEN — %d / %d HP" % [roundi(current_health), roundi(max_health)]
+
+
+func _on_boss_defeated() -> void:
+	GameState.mark_level_completed(level_id)
+	if boss_health_bar != null:
+		boss_health_bar.hide()
+	if boss_health_label != null:
+		boss_health_label.hide()
+	if victory_dialog != null:
+		victory_dialog.popup_centered()
+
+
+func _on_victory_play_again() -> void:
+	GameState.saved_player_health = player.max_health
+	GameState.go_to_level(&"forgotten_city", player.max_health)
+
+
 func _on_restart_pressed() -> void:
 	GameState.saved_player_health = player.max_health
 	get_tree().reload_current_scene()
+
+	

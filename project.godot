@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MURMURWAKE"
-run/main_scene="uid://d6qddn5o6ico"
+run/main_scene="res://ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SoundInventoryManager="*uid://o5w3gsblxes2"
 InventoryManager="*uid://bi57a1ak1aqa"
 GameState="*res://scripts/world/game_state.gd"
+SaveManager="*uid://d0hb6e5vw7fhx"
 
 [display]
 

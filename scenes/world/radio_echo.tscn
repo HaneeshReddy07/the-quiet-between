@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cq0da8yetpocb"]
+
+[ext_resource type="Script" uid="uid://gr44p7rvkns" path="res://scripts/world/radio_echo.gd" id="1_0dcsj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f061j"]
+
+[node name="RadioEcho" type="Area2D" unique_id=1932398339]
+script = ExtResource("1_0dcsj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1023138989]
+shape = SubResource("RectangleShape2D_f061j")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1787163988]
