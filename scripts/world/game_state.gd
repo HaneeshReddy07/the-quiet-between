@@ -62,13 +62,9 @@ func go_to_level(target_level_id: StringName, health: float) -> bool:
 	pending_respawn_health = health
 	saved_player_health = health
 
-	var error: Error = get_tree().change_scene_to_file(scene_path)
-	if error != OK:
-		push_error("GameState: failed to load level %s (error %s)" % [target_level_id, error])
-		return false
-
 	current_level_id = target_level_id
 	level_changed.emit(target_level_id)
+	get_tree().call_deferred("change_scene_to_file", scene_path)
 	return true
 
 

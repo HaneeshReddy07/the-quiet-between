@@ -30,10 +30,10 @@ objective_text = "Explore Sunken Station and unlock the path to Silent Factory."
 storm_sample = ExtResource("2_y7l4y")
 
 [node name="ResonanceCheckpoint" parent="." unique_id=1872030570 instance=ExtResource("3_luts2")]
-position = Vector2(-180, -60)
+position = Vector2(0, -260)
 
 [node name="LevelExit" parent="." unique_id=457778454 instance=ExtResource("4_xgnka")]
-position = Vector2(320, 0)
+position = Vector2(0, -480)
 required_sound = &"storm"
 
 [node name="Player" parent="." unique_id=1421800613 instance=ExtResource("5_37bvy")]
@@ -44,8 +44,69 @@ position = Vector2(0, -120)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall" unique_id=912415967]
 shape = SubResource("RectangleShape2D_0xm2m")
 
+[node name="ColorRect" type="ColorRect" parent="TestWall" unique_id=23489514]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall2" type="StaticBody2D" parent="." unique_id=359148475]
+position = Vector2(-160, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall2" unique_id=982060909]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall2" unique_id=1418037526]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall3" type="StaticBody2D" parent="." unique_id=707304582]
+position = Vector2(160, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall3" unique_id=1467004886]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall3" unique_id=692093849]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall4" type="StaticBody2D" parent="." unique_id=1216378803]
+position = Vector2(-480, -180)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall4" unique_id=899171857]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall4" unique_id=875345939]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall5" type="StaticBody2D" parent="." unique_id=1424508228]
+position = Vector2(480, -180)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall5" unique_id=1092552730]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall5" unique_id=1861103503]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
 [node name="SoundPickup" type="Area2D" parent="." unique_id=1595506620]
-position = Vector2(80, 0)
+position = Vector2(-380, -260)
 script = ExtResource("6_mbki0")
 sound_sample = ExtResource("7_wefrc")
 
@@ -53,7 +114,7 @@ sound_sample = ExtResource("7_wefrc")
 shape = SubResource("CircleShape2D_ohpxv")
 
 [node name="WindPickup" type="Area2D" parent="." unique_id=51644893]
-position = Vector2(-80, 0)
+position = Vector2(420, -260)
 script = ExtResource("6_mbki0")
 sound_sample = ExtResource("8_ofgpx")
 
@@ -63,7 +124,7 @@ shape = SubResource("CircleShape2D_ohpxv")
 [node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1519532049]
 
 [node name="StormDoor" parent="." unique_id=1370956315 instance=ExtResource("9_r1n5v")]
-position = Vector2(180, 0)
+position = Vector2(0, -380)
 
 [node name="DoorVisual" type="ColorRect" parent="StormDoor" unique_id=699587553]
 offset_left = -21.0
@@ -151,7 +212,11 @@ layout_mode = 2
 layout_mode = 0
 
 [node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("13_6n77o")]
-position = Vector2(250, 0)
+position = Vector2(-240, -180)
+player = NodePath("../Player")
+
+[node name="SoundSeeker2" parent="." unique_id=1190864015 node_paths=PackedStringArray("player") instance=ExtResource("13_6n77o")]
+position = Vector2(260, -180)
 player = NodePath("../Player")
 
 [node name="ResourcePickup" parent="." unique_id=1022713220 instance=ExtResource("14_67508")]

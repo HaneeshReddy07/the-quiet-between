@@ -46,4 +46,8 @@ In a world stripped of natural sound by a phenomenon called **The Silence**, **A
 ### Open in Godot 4.8
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/HaneeshReddy07/the-quiet-between.git](https://github.com/HaneeshReddy07/the-quiet-between.git)
+   git clone [https://github.com/HaneeshReddy07/the-quiet-between.git](https://github.com/HaneeshReddy07/the-quiet-between.git
+
+
+
+

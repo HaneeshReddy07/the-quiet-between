@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://brltijr8hi2se"]
+
+[ext_resource type="Script" uid="uid://dvupk6bbd50be" path="res://scripts/world/level_controller.gd" id="1_jgtvb"]
+[ext_resource type="Resource" uid="uid://di2106aw1ve76" path="res://resources/sounds/storm.tres" id="2_acdhu"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="3_m7cn1"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_exit.tscn" id="4_pxxfr"]
+[ext_resource type="PackedScene" uid="uid://hf7vnhu45pyw" path="res://scenes/player.tscn" id="5_otrmm"]
+[ext_resource type="Script" uid="uid://s05r63jkbhqa" path="res://scripts/sounds/sound_pickup.gd" id="6_83h8i"]
+[ext_resource type="Resource" uid="uid://bym71r0v6s2sw" path="res://resources/sounds/rain.tres" id="7_4ll1f"]
+[ext_resource type="Resource" uid="uid://dum0vl4x5gp71" path="res://resources/sounds/wind.tres" id="8_1dwi2"]
+[ext_resource type="PackedScene" uid="uid://djedsuhfydj1j" path="res://scenes/puzzles/storm_door.tscn" id="9_mp6x7"]
+[ext_resource type="PackedScene" uid="uid://d22ml1tmg6m37" path="res://scenes/puzzles/wind_mechanism.tscn" id="10_sdnhw"]
+[ext_resource type="PackedScene" uid="uid://biq5gwkegdg2f" path="res://scenes/puzzles/rain_mechanism.tscn" id="11_dljiy"]
+[ext_resource type="PackedScene" uid="uid://c4xr802hwx53e" path="res://ui/inventory_ui.tscn" id="12_rlvo1"]
+[ext_resource type="PackedScene" uid="uid://bmeripfmpskyv" path="res://scenes/enemies/sound_seeker.tscn" id="13_jtsxg"]
+[ext_resource type="PackedScene" uid="uid://bmnhy43j7ed2c" path="res://scenes/resource_pickup.tscn" id="14_1w703"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(200, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ohpxv"]
+radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+
+[node name="LostLaboratory" type="Node2D" unique_id=1488494754]
+script = ExtResource("1_jgtvb")
+level_id = &"lost_laboratory"
+objective_text = "Survive the Lost Laboratory and unleash Storm to reach the Last Signal"
+storm_sample = ExtResource("2_acdhu")
+
+[node name="ResonanceCheckpoint" parent="." unique_id=1872030570 instance=ExtResource("3_m7cn1")]
+position = Vector2(0, -260)
+
+[node name="LevelExit" parent="." unique_id=457778454 instance=ExtResource("4_pxxfr")]
+position = Vector2(0, -480)
+current_level_id = &"lost_laboratory"
+target_level_id = &"last_signal"
+required_sound = &"storm"
+
+[node name="Player" parent="." unique_id=1421800613 instance=ExtResource("5_otrmm")]
+
+[node name="TestWall" type="StaticBody2D" parent="." unique_id=442857634]
+position = Vector2(0, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall" unique_id=912415967]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall" unique_id=23489514]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall2" type="StaticBody2D" parent="." unique_id=359148475]
+position = Vector2(-160, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall2" unique_id=982060909]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall2" unique_id=1418037526]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall3" type="StaticBody2D" parent="." unique_id=707304582]
+position = Vector2(160, -380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall3" unique_id=1467004886]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall3" unique_id=692093849]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall4" type="StaticBody2D" parent="." unique_id=1216378803]
+position = Vector2(-480, -180)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall4" unique_id=899171857]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall4" unique_id=875345939]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="TestWall5" type="StaticBody2D" parent="." unique_id=1424508228]
+position = Vector2(480, -180)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWall5" unique_id=1092552730]
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="TestWall5" unique_id=1861103503]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.12156863, 0.2, 0.23921569, 1)
+
+[node name="SoundPickup" type="Area2D" parent="." unique_id=1595506620]
+position = Vector2(-380, -260)
+script = ExtResource("6_83h8i")
+sound_sample = ExtResource("7_4ll1f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoundPickup" unique_id=1233313419]
+shape = SubResource("CircleShape2D_ohpxv")
+
+[node name="WindPickup" type="Area2D" parent="." unique_id=51644893]
+position = Vector2(420, -260)
+script = ExtResource("6_83h8i")
+sound_sample = ExtResource("8_1dwi2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindPickup" unique_id=2062706314]
+shape = SubResource("CircleShape2D_ohpxv")
+
+[node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1519532049]
+
+[node name="StormDoor" parent="." unique_id=1370956315 instance=ExtResource("9_mp6x7")]
+position = Vector2(0, -380)
+
+[node name="DoorVisual" type="ColorRect" parent="StormDoor" unique_id=699587553]
+offset_left = -21.0
+offset_top = -20.0
+offset_right = 19.0
+offset_bottom = 20.0
+color = Color(0.23137255, 0.27450982, 0.32941177, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StormDoor" unique_id=1916067414]
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="WindMechanism" parent="." unique_id=123780588 instance=ExtResource("10_sdnhw")]
+position = Vector2(0, 180)
+
+[node name="RainMechanism" parent="." unique_id=376500423 instance=ExtResource("11_dljiy")]
+position = Vector2(-180, 180)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1802619709]
+
+[node name="HUDRoot" type="Control" parent="HUD" unique_id=46436096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MessageLabel" type="Label" parent="HUD/HUDRoot" unique_id=188912539]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "Puzzle message appears here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="HUD/HUDRoot" unique_id=648688258]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -708.0
+offset_bottom = -658.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "CONTROLS: R = RAIN  |  F = WIND  |  C = COMBINE  |  E = STORM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverPanel" type="Control" parent="HUD/HUDRoot" unique_id=447451939]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DimBackground" type="ColorRect" parent="HUD/HUDRoot/GameOverPanel" unique_id=1478844512]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.7490196)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/HUDRoot/GameOverPanel" unique_id=2045687112]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/HUDRoot/GameOverPanel/CenterContainer" unique_id=369869354]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1196332077]
+layout_mode = 2
+text = "SIGNAL LOST
+"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/HUDRoot/GameOverPanel/CenterContainer/VBoxContainer" unique_id=1093316189]
+layout_mode = 2
+
+[node name="InventoryUI" parent="HUD/HUDRoot" unique_id=1122971231 instance=ExtResource("12_rlvo1")]
+layout_mode = 0
+
+[node name="SoundSeeker" parent="." unique_id=465005067 node_paths=PackedStringArray("player") instance=ExtResource("13_jtsxg")]
+position = Vector2(-240, -180)
+player = NodePath("../Player")
+
+[node name="SoundSeeker2" parent="." unique_id=1190864015 node_paths=PackedStringArray("player") instance=ExtResource("13_jtsxg")]
+position = Vector2(260, -180)
+player = NodePath("../Player")
+
+[node name="ResourcePickup" parent="." unique_id=1022713220 instance=ExtResource("14_1w703")]
+position = Vector2(250, 200)
+
+[node name="HerbsPickup" parent="." unique_id=2135770186 instance=ExtResource("14_1w703")]
+position = Vector2(250, 200)
+item_id = &"herbs"
+
+[node name="StonePickup" parent="." unique_id=549739060 instance=ExtResource("14_1w703")]
+position = Vector2(250, 200)
+item_id = &"stone"
+
+[node name="ScrapPicku" parent="." unique_id=1284740582 instance=ExtResource("14_1w703")]
+position = Vector2(250, 200)
+item_id = &"scrap"
